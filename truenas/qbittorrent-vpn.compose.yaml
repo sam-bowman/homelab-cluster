@@ -5,7 +5,7 @@
 # VPN goes down (Gluetun's firewall is the kill switch). The web UI is published by Gluetun on :30024.
 #
 # Before installing:
-#   - create the config folders below and chown them to 568:568
+#   - create the config folders below and chown them to 568:568 (mousehole's runs as root, so just create it)
 #   - replace every <...> with your VPN provider's details (never commit real keys)
 #   - provider names and variables: https://github.com/qdm12/gluetun-wiki/tree/main/setup/providers
 
@@ -31,6 +31,7 @@ services:
       FIREWALL_OUTBOUND_SUBNETS: 10.10.0.0/16
     ports:
       - 30024:30024        # qBittorrent web UI
+      - 30026:5010         # MouseHole web UI
     volumes:
       - /mnt/app-pool/qbittorrent/gluetun:/gluetun
     healthcheck:
@@ -58,4 +59,26 @@ services:
       - /mnt/app-pool/qbittorrent/config:/config
       # Same /media mapping as SABnzbd and Chaptarr, so download paths match and imports are moves.
       - /mnt/pool/media:/media
+    restart: unless-stopped
+
+  # Keeps MyAnonamouse's "dynamic seedbox" IP set to the VPN's current exit IP, which is the IP
+  # qBittorrent announces from. MAM recommends it; it only uses MAM's documented dynamicSeedbox API.
+  # It runs inside Gluetun's network, so MAM sees the VPN IP. Its web UI (http://truenas.bowmans.site:30026)
+  # is where the mam_id cookie is pasted, so the cookie is stored in its volume, not in this file.
+  # Cookie: MAM > Preferences > Security > Create session, ASN locked, "Allow Session to set Dynamic
+  # Seedbox" = Yes, IP = the VPN's exit IP. Docs: https://github.com/t-mart/mousehole
+  mousehole:
+    image: tmmrtn/mousehole:0.5.0
+    container_name: mousehole
+    network_mode: service:gluetun
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment:
+      TZ: Europe/London
+      MOUSEHOLE_AUTH_PASSWORD: <long random password>   # login for the MouseHole web UI
+      # Host names the web UI answers to (default: localhost only).
+      MOUSEHOLE_ALLOWED_HOSTS: truenas.bowmans.site,10.10.20.50
+    volumes:
+      - /mnt/app-pool/qbittorrent/mousehole:/var/lib/mousehole
     restart: unless-stopped
