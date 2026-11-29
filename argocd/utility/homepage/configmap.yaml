@@ -16,13 +16,13 @@ data:
     layout:
     - Media:
         style: row
-        columns: 5
+        columns: 4
     - Media Automation:
         style: row
-        columns: 6
+        columns: 5
     - Apps:
         style: row
-        columns: 4
+        columns: 3
     - Network:
         style: row
         columns: 3
@@ -93,9 +93,6 @@ data:
         - Board Game Arena:
             - abbr: BGA
               href: https://boardgamearena.com/welcome
-        - Foundry:
-            - abbr: F
-              href: https://foundry.bowmans.site
     - Game Wikis:
         - Runescape:
             - abbr: RS3
@@ -117,21 +114,9 @@ data:
             - icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/selfh-st.png
               href: https://selfh.st/icons/
     - Homelab:
-        - Requestrr:
-            - icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/requestrr.png
-              href: https://requestrr.bowmans.site/
-        - Maintainerr:
-            - icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/maintainerr.png
-              href: https://maintainerr.bowmans.site/
-        - TitleCardMaker:
-            - abbr: TCM
-              href: https://titlecardmaker.bowmans.site/
-        - Consul:
-            - icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/hashicorp-consul.png
-              href: https://consul.bowmans.site/
-        - Vault:
-            - icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/hashicorp-vault.png
-              href: https://vault.bowmans.site/
+        - MyAnonamouse:
+            - abbr: MAM
+              href: https://www.myanonamouse.net/
         - Cloudflare:
             - icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/cloudflare.png
               href: https://dash.cloudflare.com/
@@ -140,44 +125,44 @@ data:
               href: https://cloud.oracle.com/?region=uk-london-1
   services.yaml: |
     - Network:
-      - Firewall:
-          href: https://firewall.bowmans.site
-          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/opnsense.png"
-          description: OPNSense Firewall
-          widget:
-            type: opnsense
-            url: https://firewall.bowmans.site
-            username: {{HOMEPAGE_VAR_OPNSENSE_USERNAME}}
-            password: {{HOMEPAGE_VAR_OPNSENSE_PASSWORD}}
+        - Firewall:
+            href: https://firewall.bowmans.site/
+            icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/opnsense.png
+            description: OPNsense Firewall
+            widget:
+              type: opnsense
+              url: https://firewall.bowmans.site
+              username: {{HOMEPAGE_VAR_OPNSENSE_USERNAME}}
+              password: {{HOMEPAGE_VAR_OPNSENSE_PASSWORD}}
     - Infrastructure:
-      - PVE1:
-          href: https://pve1.bowmans.site:8006/
-          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/proxmox.png"
-          description: Proxmox PVE1
-          widget:
-            type: proxmox
-            url: https://pve1.bowmans.site:8006/
-            username: {{HOMEPAGE_VAR_PVE_USERNAME}}
-            password: {{HOMEPAGE_VAR_PVE_PASSWORD}}
-      - Pterodactyl:
-          href: https://pterodactyl.bowmans.site/
-          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/pterodactyl.png"
-          description: Pterodactyl Game Server Hosting
-          widget:
-            type: pterodactyl
-            url: https://pterodactyl.bowmans.site/
-            key: {{HOMEPAGE_VAR_PTERODACTYL_API_KEY}}
-      - TrueNAS:
-          href: https://truenas.bowmans.site
-          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/truenas-scale.png"
-          description: TrueNAS
-          widget:
-            type: truenas
-            version: 2
-            url: https://10.10.20.50
-            key: {{HOMEPAGE_VAR_TRUENAS_API_KEY}}
-            enablePools: true
-            nasType: scale
+        - PVE1:
+            href: https://pve1.bowmans.site:8006/
+            icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/proxmox.png
+            description: Proxmox PVE1
+            widget:
+              type: proxmox
+              url: https://pve1.bowmans.site:8006/
+              username: {{HOMEPAGE_VAR_PVE_USERNAME}}
+              password: {{HOMEPAGE_VAR_PVE_PASSWORD}}
+        - Pterodactyl:
+            href: https://pterodactyl.bowmans.site/
+            icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/pterodactyl.png
+            description: Pterodactyl Game Server Hosting
+            widget:
+              type: pterodactyl
+              url: https://pterodactyl.bowmans.site/
+              key: {{HOMEPAGE_VAR_PTERODACTYL_API_KEY}}
+        - TrueNAS:
+            href: https://truenas.bowmans.site/
+            icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/truenas-scale.png
+            description: TrueNAS
+            widget:
+              type: truenas
+              version: 2
+              url: https://10.10.20.50
+              key: {{HOMEPAGE_VAR_TRUENAS_API_KEY}}
+              enablePools: true
+              nasType: scale
   widgets.yaml: |
     - kubernetes:
         cluster:
