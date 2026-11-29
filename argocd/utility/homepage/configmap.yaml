@@ -113,10 +113,23 @@ data:
         - Icons:
             - icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/selfh-st.png
               href: https://selfh.st/icons/
-    - Homelab:
+    - Media Sources:
         - MyAnonamouse:
             - abbr: MAM
               href: https://www.myanonamouse.net/
+        - NZB.life:
+            - abbr: NZBL
+              href: https://nzb.life/
+        - NZBgeek:
+            - abbr: GEEK
+              href: https://nzbgeek.info/
+        - Newshosting:
+            - icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/newshosting.png
+              href: https://www.newshosting.com/
+        - ViperNews:
+            - abbr: VN
+              href: https://www.vipernews.com/
+    - Homelab:
         - Cloudflare:
             - icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/cloudflare.png
               href: https://dash.cloudflare.com/
