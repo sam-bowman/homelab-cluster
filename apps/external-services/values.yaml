@@ -66,6 +66,17 @@ services:
     port: 30025
     title: Radarr
     group: Media Automation
+  - name: romarr
+    port: 30587
+    title: ROMarr
+    description: Game downloads
+    group: Media Automation
+    widget: false
+  - name: romm
+    port: 30061
+    title: RomM
+    description: Game library
+    widget: false
   - name: sabnzbd
     port: 30055
     title: SABnzbd

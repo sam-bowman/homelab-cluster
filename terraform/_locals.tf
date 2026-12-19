@@ -218,6 +218,18 @@ locals {
       cf_proxy_enabled  = true
       alias_of          = "traefik"
     }
+    "romarr" = {
+      # Local only, like qbittorrent: it controls downloads.
+      hostname          = "romarr"
+      cf_enabled        = false
+      alias_of          = "traefik"
+    }
+    "romm" = {
+      # Local only for now. Copy audiobookshelf's cf_content line and cf_enabled = true to make it public.
+      hostname          = "romm"
+      cf_enabled        = false
+      alias_of          = "traefik"
+    }
     "sabnzbd" = {
       hostname          = "sabnzbd"
       cf_enabled        = true
